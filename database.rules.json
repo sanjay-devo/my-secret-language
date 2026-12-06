@@ -4,7 +4,7 @@
     ".write": false,
     "words": {
       ".read": "auth != null",
-      ".write": "auth != null"
+      ".write": "auth != null && !data.exists()"
     },
     "mappings": {
       ".read": "auth != null",
@@ -16,7 +16,7 @@
     "secretIndex": {
       ".read": "auth != null",
       "$secretKey": {
-        ".write": "auth != null",
+        ".write": "auth != null && (!data.exists() || !newData.exists())",
         ".validate": "!newData.exists() || newData.isString()"
       }
     }
