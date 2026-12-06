@@ -8,16 +8,16 @@
     },
     "mappings": {
       ".read": "auth != null",
+      ".write": "auth != null && !data.exists()",
       "$wordKey": {
-        ".write": "auth != null",
         ".validate": "newData.hasChildren(['secret','secretKey','updatedAt','updatedBy']) && newData.child('secret').isString() && newData.child('secret').val().length > 0 && newData.child('secretKey').isString() && newData.child('updatedBy').val() === auth.uid"
       }
     },
     "secretIndex": {
       ".read": "auth != null",
+      ".write": "auth != null && !data.exists()",
       "$secretKey": {
-        ".write": "auth != null && (!data.exists() || !newData.exists())",
-        ".validate": "!newData.exists() || newData.isString()"
+        ".validate": "newData.isString()"
       }
     }
   }
