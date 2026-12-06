@@ -2,9 +2,25 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
     "data": {
       ".read": "auth != null",
-      ".write": false
+      "$wordKey": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && !data.exists()",
+        ".validate": "newData.hasChildren(['originalWord','secretWord','rank']) && newData.child('originalWord').isString() && newData.child('secretWord').isString() && newData.child('rank').isNumber()"
+      }
+    },
+    "secretIndex": {
+      ".read": "auth != null",
+      "$secretKey": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && !data.exists()",
+        ".validate": "newData.isString()"
+      }
     }
   }
 }
