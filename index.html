@@ -10,7 +10,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyCY4HVOY3DOwvbtjcDy3QKNqo0wDperz1Q",authDomain:"my-secret-language.firebaseapp.com",databaseURL:"https://my-secret-language-default-rtdb.firebaseio.com",projectId:"my-secret-language",storageBucket:"my-secret-language.firebasestorage.app",messagingSenderId:"867405588242",appId:"1:867405588242:web:26897480169391a7b275cb"};
-const SEED_URL="./dictionary-seed.json";firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 let user=null,wordList=[],mapping={},secretIndex={},page=0;const pageSize=50;
 const $=id=>document.getElementById(id),key=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 function status(t,bad=false){console[bad?"error":"log"](t);}
