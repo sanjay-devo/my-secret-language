@@ -5,20 +5,20 @@
     "users": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('role').val() === (auth.uid === 'pBZnyNhEhOaGGUgglImvQk95qV42' ? 'admin' : 'user')) || (data.exists() && ((data.child('role').exists() && newData.child('role').val() === data.child('role').val()) || (!data.child('role').exists() && newData.child('role').val() === (auth.uid === 'pBZnyNhEhOaGGUgglImvQk95qV42' ? 'admin' : 'user')))))"
+        ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('role').val() === (auth.uid === 'R05nFfZlTvhJjqcVvFSMSGN0pmC2' ? 'admin' : 'user')) || (data.exists() && ((data.child('role').exists() && newData.child('role').val() === data.child('role').val()) || (!data.child('role').exists() && newData.child('role').val() === (auth.uid === 'R05nFfZlTvhJjqcVvFSMSGN0pmC2' ? 'admin' : 'user')))))"
       }
     },
     "data": {
       ".read": "auth != null",
       "$wordKey": {
-        ".write": "auth != null && auth.uid === 'pBZnyNhEhOaGGUgglImvQk95qV42' && !data.exists()",
+        ".write": "auth != null && auth.uid === 'R05nFfZlTvhJjqcVvFSMSGN0pmC2' && !data.exists()",
         ".validate": "newData.hasChildren(['originalWord','secretWord','rank']) && newData.child('originalWord').isString() && newData.child('secretWord').isString() && newData.child('rank').isNumber()"
       }
     },
     "secretIndex": {
       ".read": "auth != null",
       "$secretKey": {
-        ".write": "auth != null && auth.uid === 'pBZnyNhEhOaGGUgglImvQk95qV42' && !data.exists()",
+        ".write": "auth != null && auth.uid === 'R05nFfZlTvhJjqcVvFSMSGN0pmC2' && !data.exists()",
         ".validate": "newData.isString()"
       }
     }
